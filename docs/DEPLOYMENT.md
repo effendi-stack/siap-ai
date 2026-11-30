@@ -116,11 +116,21 @@ If the queue worker is not running, these jobs will remain in Redis without bein
 
 To avoid this, production needs a continuously running queue worker.
 
-For a typical deployment, you can run the worker separately from the main application using:
+For a typical deployment, you can run the worker separately from the main application using Laravel Horizon:
 
 ```bash
-php artisan queue:work
+php artisan horizon
 ```
+
+Horizon starts a separate worker for each queue defined in `config/horizon.php`: `ai-fast` for request classification, `documents` for PDF processing and embeddings, and `default` for everything else. This way, a large document upload doesn't delay the classification of new service requests. A plain `php artisan queue:work` only listens to the `default` queue, so classification and document jobs would never be processed.
+
+After deploying new code, restart the workers so they pick up the changes:
+
+```bash
+php artisan horizon:terminate
+```
+
+Horizon exits cleanly after finishing its current jobs, and your process manager (or container restart policy) starts it again with the new code.
 
 If you're using a PaaS platform, you may need to create a separate worker service that uses the same application code and environment configuration.
 

@@ -40,6 +40,9 @@ services:
     container_name: siap_queue
     working_dir: /var/www/html
     command: php artisan horizon
+    # `php artisan horizon:terminate` (after a deploy) or a crash exits
+    # Horizon; this brings it straight back with the current code.
+    restart: unless-stopped
     volumes:
       - ./backend:/var/www/html
       - /var/www/html/vendor
