@@ -30,7 +30,7 @@ export default function AppShell() {
       {/* Mobile top bar */}
       <header className="md:hidden flex items-center justify-between px-4 py-3 border-b border-slate-800 bg-slate-900">
         <div>
-          <div className="font-display font-bold text-lg tracking-tight text-amber-500">ServiFlow</div>
+          <div className="font-display font-bold text-lg tracking-tight text-amber-500">Siap</div>
         </div>
         <button
           onClick={() => setMenuOpen(true)}
@@ -57,7 +57,7 @@ export default function AppShell() {
       >
         <div className="px-5 py-5 border-b border-slate-800 flex items-center justify-between">
           <div>
-            <div className="font-display font-bold text-lg tracking-tight text-amber-500">ServiFlow</div>
+            <div className="font-display font-bold text-lg tracking-tight text-amber-500">Siap</div>
             <div className="text-xs text-slate-500 font-mono">AI field ops</div>
           </div>
           <button onClick={() => setMenuOpen(false)} className="md:hidden text-slate-500 p-1" aria-label="Close menu">

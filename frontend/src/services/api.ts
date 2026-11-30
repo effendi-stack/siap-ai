@@ -5,7 +5,7 @@ export const api = axios.create({
 })
 
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('serviflow_token')
+  const token = localStorage.getItem('siap_token')
   if (token) {
     config.headers.Authorization = `Bearer ${token}`
   }
@@ -16,7 +16,7 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      localStorage.removeItem('serviflow_token')
+      localStorage.removeItem('siap_token')
       window.location.href = '/login'
     }
     return Promise.reject(error)

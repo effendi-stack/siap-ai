@@ -36,14 +36,14 @@ class DatabaseSeeder extends Seeder
     {
         $admin = User::factory()->admin()->create([
             'name' => 'Admin User',
-            'email' => 'admin@serviflow.test',
+            'email' => 'admin@siap.test',
             'password' => Hash::make(self::PASSWORD),
         ]);
 
         $demoTechnician = Technician::factory()->create([
             'user_id' => User::factory()->technician()->create([
                 'name' => 'Alex Tan',
-                'email' => 'technician@serviflow.test',
+                'email' => 'technician@siap.test',
                 'password' => Hash::make(self::PASSWORD),
             ])->id,
             'skills' => ['air_conditioning', 'electrical'],
@@ -54,7 +54,7 @@ class DatabaseSeeder extends Seeder
         $demoCustomer = Customer::factory()->create([
             'user_id' => User::factory()->customer()->create([
                 'name' => 'Priya Nair',
-                'email' => 'customer@serviflow.test',
+                'email' => 'customer@siap.test',
                 'password' => Hash::make(self::PASSWORD),
             ])->id,
             'name' => 'Priya Nair',
@@ -71,7 +71,7 @@ class DatabaseSeeder extends Seeder
         $this->seedKnowledgeBase();
 
         $this->command->info('Seeded 1 admin, '.$technicians->count().' technicians, '.$customers->count().' customers.');
-        $this->command->info('Demo logins (password: "'.self::PASSWORD.'"): admin@serviflow.test, technician@serviflow.test, customer@serviflow.test');
+        $this->command->info('Demo logins (password: "'.self::PASSWORD.'"): admin@siap.test, technician@siap.test, customer@siap.test');
     }
 
     /**

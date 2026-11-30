@@ -23,7 +23,7 @@ export async function postStream<TDone>(
   onToken: (text: string) => void,
   signal?: AbortSignal,
 ): Promise<TDone> {
-  const token = localStorage.getItem('serviflow_token')
+  const token = localStorage.getItem('siap_token')
   const response = await fetch(`${api.defaults.baseURL}${path}`, {
     method: 'POST',
     headers: {
@@ -36,7 +36,7 @@ export async function postStream<TDone>(
   })
 
   if (response.status === 401) {
-    localStorage.removeItem('serviflow_token')
+    localStorage.removeItem('siap_token')
     window.location.href = '/login'
     throw new StreamError('Unauthenticated', 401)
   }

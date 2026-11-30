@@ -16,7 +16,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    const token = localStorage.getItem('serviflow_token')
+    const token = localStorage.getItem('siap_token')
     if (!token) {
       setLoading(false)
       return
@@ -24,19 +24,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     api
       .get<User>('/auth/me')
       .then((res) => setUser(res.data))
-      .catch(() => localStorage.removeItem('serviflow_token'))
+      .catch(() => localStorage.removeItem('siap_token'))
       .finally(() => setLoading(false))
   }, [])
 
   const login = useCallback(async (email: string, password: string) => {
     const { data } = await api.post('/auth/login', { email, password })
-    localStorage.setItem('serviflow_token', data.token)
+    localStorage.setItem('siap_token', data.token)
     setUser(data.user)
   }, [])
 
   const logout = useCallback(async () => {
     await api.post('/auth/logout').catch(() => undefined)
-    localStorage.removeItem('serviflow_token')
+    localStorage.removeItem('siap_token')
     setUser(null)
   }, [])
 

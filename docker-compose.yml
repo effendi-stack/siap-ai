@@ -1,10 +1,13 @@
+# Fixed project name, so container, network and volume names stay
+# "siap-ai_*" whatever the checkout folder is called.
+name: siap-ai
 
 services:
   app:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: serviflow_app
+    container_name: siap_app
     working_dir: /var/www/html
     volumes:
       - ./backend:/var/www/html
@@ -15,11 +18,11 @@ services:
       - postgres
       - redis
     networks:
-      - serviflow
+      - siap
 
   nginx:
     image: nginx:1.27-alpine
-    container_name: serviflow_nginx
+    container_name: siap_nginx
     ports:
       - "8000:80"
     volumes:
@@ -28,13 +31,13 @@ services:
     depends_on:
       - app
     networks:
-      - serviflow
+      - siap
 
   queue:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: serviflow_queue
+    container_name: siap_queue
     working_dir: /var/www/html
     command: php artisan horizon
     volumes:
@@ -46,39 +49,39 @@ services:
       - postgres
       - redis
     networks:
-      - serviflow
+      - siap
 
   postgres:
     image: pgvector/pgvector:pg16
-    container_name: serviflow_postgres
+    container_name: siap_postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: serviflow
-      POSTGRES_USER: serviflow
-      POSTGRES_PASSWORD: serviflow
+      POSTGRES_DB: siap
+      POSTGRES_USER: siap
+      POSTGRES_PASSWORD: siap
     ports:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
     networks:
-      - serviflow
+      - siap
 
   redis:
     image: redis:7-alpine
-    container_name: serviflow_redis
+    container_name: siap_redis
     restart: unless-stopped
     ports:
       - "6379:6379"
     networks:
-      - serviflow
+      - siap
 
   # Optional. On macOS run Ollama natively instead (no GPU inside Docker on
   # macOS). On a Linux GPU host: `docker compose --profile ollama up -d` and
   # set OLLAMA_BASE_URL=http://ollama:11434 in backend/.env.
   ollama:
     image: ollama/ollama:latest
-    container_name: serviflow_ollama
+    container_name: siap_ollama
     profiles: ["ollama"]
     restart: unless-stopped
     environment:
@@ -88,13 +91,13 @@ services:
     volumes:
       - ollama_data:/root/.ollama
     networks:
-      - serviflow
+      - siap
 
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: serviflow_frontend
+    container_name: siap_frontend
     working_dir: /app
     volumes:
       - ./frontend:/app
@@ -105,10 +108,10 @@ services:
     depends_on:
       - nginx
     networks:
-      - serviflow
+      - siap
 
 networks:
-  serviflow:
+  siap:
     driver: bridge
 
 volumes:

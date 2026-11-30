@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: ServiFlow AI API
+  title: Siap AI API
   version: "1.0"
   description: |
     Field service management API: customer requests, AI-assisted triage,

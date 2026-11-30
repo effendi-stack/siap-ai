@@ -20,15 +20,15 @@ use Illuminate\Support\Facades\Hash;
 it('seeds known, working demo accounts for all three roles', function () {
     $this->seed(DatabaseSeeder::class);
 
-    foreach (['admin@serviflow.test', 'technician@serviflow.test', 'customer@serviflow.test'] as $email) {
+    foreach (['admin@siap.test', 'technician@siap.test', 'customer@siap.test'] as $email) {
         $user = User::where('email', $email)->first();
         expect($user)->not->toBeNull();
         expect(Hash::check('password', $user->password))->toBeTrue();
     }
 
-    expect(User::where('email', 'admin@serviflow.test')->first()->role)->toBe('admin');
-    expect(User::where('email', 'technician@serviflow.test')->first()->role)->toBe('technician');
-    expect(User::where('email', 'customer@serviflow.test')->first()->role)->toBe('customer');
+    expect(User::where('email', 'admin@siap.test')->first()->role)->toBe('admin');
+    expect(User::where('email', 'technician@siap.test')->first()->role)->toBe('technician');
+    expect(User::where('email', 'customer@siap.test')->first()->role)->toBe('customer');
 });
 
 it('seeds a request at every stage of the lifecycle, not just bare rows', function () {

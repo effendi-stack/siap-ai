@@ -1,6 +1,8 @@
-# ServiFlow AI
+# Siap AI
 
-ServiFlow AI is a field service management application that helps businesses manage service requests, assign technicians, schedule jobs, and keep track of work progress.
+*Siap* is Malay for "done" or "ready", as in *"Siap, boss!"*. I chose the name because it is the outcome every customer wants, and it is a word every Malaysian understands.
+
+Siap AI is a field service management application that helps businesses manage service requests, assign technicians, schedule jobs, and keep track of work progress.
 
 I built this project using Laravel and React, with PostgreSQL for data storage and Ollama to handle the AI features. The idea is to bring service management and AI assistance together in one application, without relying on paid AI APIs or services.
 
@@ -53,7 +55,7 @@ The AI provider interface also makes it easier to introduce another AI provider 
 
 ## Service Request Workflow
 
-The main part of ServiFlow AI is the service request workflow.
+The main part of Siap AI is the service request workflow.
 
 When a customer submits a request, the system sends it for AI analysis. The AI helps identify the service category, priority, required skills, and estimated duration. An admin can then review the suggestions before assigning the job to a technician.
 
@@ -189,8 +191,8 @@ The current test suite contains 129 tests covering:
 ### 1. Clone the repository
 
 ```bash
-git clone <this-repo> serviflow-ai
-cd serviflow-ai
+git clone <this-repo> siap-ai
+cd siap-ai
 ```
 
 ### 2. Set up environment files
@@ -293,9 +295,9 @@ You can use the following accounts to explore the different user roles.
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | admin@serviflow.test | password |
-| Technician | technician@serviflow.test | password |
-| Customer | customer@serviflow.test | password |
+| Admin | admin@siap.test | password |
+| Technician | technician@siap.test | password |
+| Customer | customer@siap.test | password |
 
 The database seeder also creates sample service requests at different stages of the workflow. This includes requests waiting for triage, scheduled jobs, ongoing work with recorded notes, completed jobs, and closed requests with customer reviews.
 
@@ -322,7 +324,7 @@ This installs the dependencies directly into the mounted backend directory.
 The repository is organised into two main application directories, along with the Docker and CI configuration files.
 
 ```text
-serviflow-ai/
+siap-ai/
 │
 ├── backend/       Laravel API
 │   └── app/

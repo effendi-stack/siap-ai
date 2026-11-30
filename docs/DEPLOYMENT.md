@@ -1,6 +1,6 @@
 # Production Deployment Guide
 
-This guide covers some things to consider when deploying ServiFlow AI to a production environment.
+This guide covers some things to consider when deploying Siap AI to a production environment.
 
 The project currently uses Docker Compose for local development. While the same services can be used in production, a few things need to be configured differently, especially when it comes to AI processing, database storage, and background jobs.
 
@@ -10,7 +10,7 @@ There isn't a fixed hosting provider required for this project. The deployment s
 
 One of the main things to consider before deploying this application is Ollama.
 
-ServiFlow AI uses Ollama to run language models locally. This avoids depending on paid AI APIs, but it also means the server needs enough memory and processing power to run the models.
+Siap AI uses Ollama to run language models locally. This avoids depending on paid AI APIs, but it also means the server needs enough memory and processing power to run the models.
 
 For example, the default chat model, `llama3.1`, requires several GB of RAM just to load. This can be a problem with free hosting plans, where the available memory is often limited to around 512 MB or 1 GB.
 

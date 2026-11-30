@@ -1,7 +1,7 @@
 {
-    "name": "serviflow/ai",
+    "name": "siap/ai",
     "type": "project",
-    "description": "ServiFlow AI - AI-Powered Field Service Management Platform",
+    "description": "Siap AI - AI-Powered Field Service Management Platform",
     "require": {
         "php": "^8.2",
         "guzzlehttp/guzzle": "^7.8",

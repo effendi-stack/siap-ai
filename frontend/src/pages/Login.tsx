@@ -5,7 +5,7 @@ import { useAuth } from '../hooks/useAuth'
 export default function Login() {
   const { login } = useAuth()
   const navigate = useNavigate()
-  const [email, setEmail] = useState('admin@serviflow.test')
+  const [email, setEmail] = useState('admin@siap.test')
   const [password, setPassword] = useState('password')
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
@@ -28,7 +28,7 @@ export default function Login() {
     <div className="min-h-screen flex items-center justify-center bg-slate-950 px-4">
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
-          <div className="font-display font-bold text-2xl text-amber-500">ServiFlow AI</div>
+          <div className="font-display font-bold text-2xl text-amber-500">Siap AI</div>
           <div className="text-slate-500 text-sm font-mono mt-1">Field service, dispatched by data</div>
         </div>
         <form onSubmit={handleSubmit} className="card p-6 space-y-4">
@@ -58,7 +58,7 @@ export default function Login() {
           </button>
         </form>
         <p className="text-center text-xs text-slate-600 mt-4 font-mono">
-          Demo logins (password: "password"): admin@serviflow.test, technician@serviflow.test, customer@serviflow.test
+          Demo logins (password: "password"): admin@siap.test, technician@siap.test, customer@siap.test
         </p>
       </div>
     </div>

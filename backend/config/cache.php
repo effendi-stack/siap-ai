@@ -14,5 +14,5 @@ return [
             'path' => storage_path('framework/cache/data'),
         ],
     ],
-    'prefix' => env('CACHE_PREFIX', 'serviflow_cache_'),
+    'prefix' => env('CACHE_PREFIX', 'siap_cache_'),
 ];

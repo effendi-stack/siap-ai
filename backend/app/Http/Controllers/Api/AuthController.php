@@ -40,7 +40,7 @@ class AuthController extends Controller
 
         /** @var User $user */
         $user = Auth::user();
-        $token = $user->createToken('serviflow-api')->plainTextToken;
+        $token = $user->createToken('siap-api')->plainTextToken;
 
         return response()->json([
             'token' => $token,
